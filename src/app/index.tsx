@@ -1,98 +1,72 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Link } from "expo-router";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { SectionHeading } from "../components/SectionHeading";
+import { theme } from "../theme";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+function TaskLink({ href, title, detail }: { href: "/task1-a" | "/task1-b" | "/task2" | "/task3" | "/task4"; title: string; detail: string }) {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <Link href={href} asChild>
+      <Pressable style={({ pressed }) => [styles.link, pressed && styles.pressed]}>
+        <View style={styles.linkText}>
+          <Text style={styles.linkTitle}>{title}</Text>
+          <Text style={styles.linkDetail}>{detail}</Text>
+        </View>
+        <Text style={styles.arrow}>›</Text>
+      </Pressable>
+    </Link>
   );
 }
 
-export default function HomeScreen() {
+export default function Index() {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+    <SafeAreaView style={styles.safe}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Assignment 4</Text>
+          <Text style={styles.subtitle}>React Native practice</Text>
+        </View>
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
+        <View style={styles.section}>
+          <SectionHeading title="1. List performance" detail="Compare two ways to render 1,000 items." />
+          <View style={styles.list}>
+            <TaskLink href="/task1-a" title="1A · ScrollView" detail="Render all items" />
+            <TaskLink href="/task1-b" title="1B · FlatList" detail="Render items as needed" />
+          </View>
+        </View>
 
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
+        <View style={styles.section}>
+          <SectionHeading title="2. Flexbox layout" detail="Fixed header and footer around a scrollable story." />
+          <TaskLink href="/task2" title="Open task 2" detail="View the investment story screen" />
+        </View>
 
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+        <View style={styles.section}>
+          <SectionHeading title="3. Platform styling" detail="iOS shadows and Android elevation." />
+          <TaskLink href="/task3" title="Open task 3" detail="View the platform examples" />
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeading title="4. Design tokens" detail="A shared theme used by three components." />
+          <TaskLink href="/task4" title="Open task 4" detail="View the themed components" />
+        </View>
+
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  safe: { backgroundColor: theme.colors.background, flex: 1 },
+  content: { gap: theme.spacing.lg, padding: theme.spacing.lg, paddingBottom: theme.spacing.xl },
+  header: { gap: 4, paddingBottom: theme.spacing.sm },
+  title: { color: theme.colors.text, fontSize: 30, fontWeight: "800" },
+  subtitle: { color: theme.colors.muted, fontSize: theme.typography.body },
+  section: { gap: theme.spacing.sm },
+  list: { borderTopColor: theme.colors.border, borderTopWidth: StyleSheet.hairlineWidth },
+  link: { alignItems: "center", borderBottomColor: theme.colors.border, borderBottomWidth: StyleSheet.hairlineWidth, flexDirection: "row", minHeight: 58, paddingVertical: theme.spacing.sm },
+  linkText: { flex: 1, gap: 3 },
+  linkTitle: { color: theme.colors.text, fontSize: theme.typography.body, fontWeight: "700" },
+  linkDetail: { color: theme.colors.muted, fontSize: theme.typography.caption },
+  arrow: { color: theme.colors.primary, fontSize: 24, paddingLeft: theme.spacing.md },
+  pressed: { opacity: 0.65 },
 });
