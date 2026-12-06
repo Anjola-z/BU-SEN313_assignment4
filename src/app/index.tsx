@@ -24,7 +24,7 @@ export default function Index() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text style={styles.title}>Assignment 4</Text>
-          <Text style={styles.subtitle}>React Native practice</Text>
+          <Text style={styles.subtitle}>React Native assignment 4</Text>
         </View>
 
         <View style={styles.section}>
@@ -36,8 +36,8 @@ export default function Index() {
         </View>
 
         <View style={styles.section}>
-          <SectionHeading title="2. Flexbox layout" detail="Fixed header and footer around a scrollable story." />
-          <TaskLink href="/task2" title="Open task 2" detail="View the investment story screen" />
+          <SectionHeading title="2. Flexbox layout" detail="Recreation of midsemester question." />
+          <TaskLink href="/task2" title="Open task 2" detail="View the task 2 screen" />
         </View>
 
         <View style={styles.section}>

@@ -10,7 +10,7 @@ export default function DesignTokens() {
   return (
     <SafeAreaView style={styles.safe}>
       <View style={styles.content}>
-        <SectionHeading title="Task 4 · Design tokens" detail="One theme file controls color, spacing, type scale, and corner radii." />
+        <SectionHeading title="Task 4 · Design tokens" detail="A theme file to control color, spacing, type scale, and corrner radii." />
         <ThemedCard style={styles.card}>
           <Text style={styles.cardTitle}>Three themed components</Text>
           <Text style={styles.copy}>ActionButton uses theme colors and radius. SectionHeading uses theme typography and spacing. ThemedCard uses surface, border, spacing, and radius tokens.</Text>
